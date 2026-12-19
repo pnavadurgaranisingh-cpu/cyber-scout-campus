@@ -81,7 +81,7 @@ async function pdfText(file: Blob): Promise<string> {
     await page.render({ canvas, viewport }).promise;
     text = await ocr(canvas);
   }
-  await document_.destroy();
+  await document_.loadingTask.destroy();
   return text;
 }
 

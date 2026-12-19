@@ -10,33 +10,180 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CyberquestRouteImport } from './routes/cyberquest'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as FeaturesRouteImport } from './routes/features'
+import { Route as InternshipDetectorRouteImport } from './routes/internship-detector'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as NoticeVerifierRouteImport } from './routes/notice-verifier'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as QrCheckerRouteImport } from './routes/qr-checker'
+import { Route as ScholarshipDetectorRouteImport } from './routes/scholarship-detector'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CyberquestRoute = CyberquestRouteImport.update({
+  id: '/cyberquest',
+  path: '/cyberquest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeaturesRoute = FeaturesRouteImport.update({
+  id: '/features',
+  path: '/features',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InternshipDetectorRoute = InternshipDetectorRouteImport.update({
+  id: '/internship-detector',
+  path: '/internship-detector',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NoticeVerifierRoute = NoticeVerifierRouteImport.update({
+  id: '/notice-verifier',
+  path: '/notice-verifier',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QrCheckerRoute = QrCheckerRouteImport.update({
+  id: '/qr-checker',
+  path: '/qr-checker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScholarshipDetectorRoute = ScholarshipDetectorRouteImport.update({
+  id: '/scholarship-detector',
+  path: '/scholarship-detector',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/cyberquest': typeof CyberquestRoute
+  '/dashboard': typeof DashboardRoute
+  '/features': typeof FeaturesRoute
+  '/internship-detector': typeof InternshipDetectorRoute
+  '/login': typeof LoginRoute
+  '/notice-verifier': typeof NoticeVerifierRoute
+  '/privacy': typeof PrivacyRoute
+  '/qr-checker': typeof QrCheckerRoute
+  '/scholarship-detector': typeof ScholarshipDetectorRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/cyberquest': typeof CyberquestRoute
+  '/dashboard': typeof DashboardRoute
+  '/features': typeof FeaturesRoute
+  '/internship-detector': typeof InternshipDetectorRoute
+  '/login': typeof LoginRoute
+  '/notice-verifier': typeof NoticeVerifierRoute
+  '/privacy': typeof PrivacyRoute
+  '/qr-checker': typeof QrCheckerRoute
+  '/scholarship-detector': typeof ScholarshipDetectorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/cyberquest': typeof CyberquestRoute
+  '/dashboard': typeof DashboardRoute
+  '/features': typeof FeaturesRoute
+  '/internship-detector': typeof InternshipDetectorRoute
+  '/login': typeof LoginRoute
+  '/notice-verifier': typeof NoticeVerifierRoute
+  '/privacy': typeof PrivacyRoute
+  '/qr-checker': typeof QrCheckerRoute
+  '/scholarship-detector': typeof ScholarshipDetectorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/cyberquest'
+    | '/dashboard'
+    | '/features'
+    | '/internship-detector'
+    | '/login'
+    | '/notice-verifier'
+    | '/privacy'
+    | '/qr-checker'
+    | '/scholarship-detector'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/cyberquest'
+    | '/dashboard'
+    | '/features'
+    | '/internship-detector'
+    | '/login'
+    | '/notice-verifier'
+    | '/privacy'
+    | '/qr-checker'
+    | '/scholarship-detector'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/cyberquest'
+    | '/dashboard'
+    | '/features'
+    | '/internship-detector'
+    | '/login'
+    | '/notice-verifier'
+    | '/privacy'
+    | '/qr-checker'
+    | '/scholarship-detector'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  CyberquestRoute: typeof CyberquestRoute
+  DashboardRoute: typeof DashboardRoute
+  FeaturesRoute: typeof FeaturesRoute
+  InternshipDetectorRoute: typeof InternshipDetectorRoute
+  LoginRoute: typeof LoginRoute
+  NoticeVerifierRoute: typeof NoticeVerifierRoute
+  PrivacyRoute: typeof PrivacyRoute
+  QrCheckerRoute: typeof QrCheckerRoute
+  ScholarshipDetectorRoute: typeof ScholarshipDetectorRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +195,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cyberquest': {
+      id: '/cyberquest'
+      path: '/cyberquest'
+      fullPath: '/cyberquest'
+      preLoaderRoute: typeof CyberquestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/features': {
+      id: '/features'
+      path: '/features'
+      fullPath: '/features'
+      preLoaderRoute: typeof FeaturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/internship-detector': {
+      id: '/internship-detector'
+      path: '/internship-detector'
+      fullPath: '/internship-detector'
+      preLoaderRoute: typeof InternshipDetectorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notice-verifier': {
+      id: '/notice-verifier'
+      path: '/notice-verifier'
+      fullPath: '/notice-verifier'
+      preLoaderRoute: typeof NoticeVerifierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/qr-checker': {
+      id: '/qr-checker'
+      path: '/qr-checker'
+      fullPath: '/qr-checker'
+      preLoaderRoute: typeof QrCheckerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scholarship-detector': {
+      id: '/scholarship-detector'
+      path: '/scholarship-detector'
+      fullPath: '/scholarship-detector'
+      preLoaderRoute: typeof ScholarshipDetectorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  CyberquestRoute: CyberquestRoute,
+  DashboardRoute: DashboardRoute,
+  FeaturesRoute: FeaturesRoute,
+  InternshipDetectorRoute: InternshipDetectorRoute,
+  LoginRoute: LoginRoute,
+  NoticeVerifierRoute: NoticeVerifierRoute,
+  PrivacyRoute: PrivacyRoute,
+  QrCheckerRoute: QrCheckerRoute,
+  ScholarshipDetectorRoute: ScholarshipDetectorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
