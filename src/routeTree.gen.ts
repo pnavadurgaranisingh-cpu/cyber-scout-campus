@@ -21,6 +21,7 @@ import { Route as NoticeVerifierRouteImport } from './routes/notice-verifier'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as QrCheckerRouteImport } from './routes/qr-checker'
 import { Route as ScholarshipDetectorRouteImport } from './routes/scholarship-detector'
+import { Route as CyberquestChallengeIdRouteImport } from './routes/cyberquest_.$challengeId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -82,6 +83,11 @@ const ScholarshipDetectorRoute = ScholarshipDetectorRouteImport.update({
   path: '/scholarship-detector',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CyberquestChallengeIdRoute = CyberquestChallengeIdRouteImport.update({
+  id: '/cyberquest_/$challengeId',
+  path: '/cyberquest/$challengeId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -96,6 +102,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/qr-checker': typeof QrCheckerRoute
   '/scholarship-detector': typeof ScholarshipDetectorRoute
+  '/cyberquest/$challengeId': typeof CyberquestChallengeIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -110,6 +117,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/qr-checker': typeof QrCheckerRoute
   '/scholarship-detector': typeof ScholarshipDetectorRoute
+  '/cyberquest/$challengeId': typeof CyberquestChallengeIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -125,6 +133,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/qr-checker': typeof QrCheckerRoute
   '/scholarship-detector': typeof ScholarshipDetectorRoute
+  '/cyberquest_/$challengeId': typeof CyberquestChallengeIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -141,6 +150,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/qr-checker'
     | '/scholarship-detector'
+    | '/cyberquest/$challengeId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -155,6 +165,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/qr-checker'
     | '/scholarship-detector'
+    | '/cyberquest/$challengeId'
   id:
     | '__root__'
     | '/'
@@ -169,6 +180,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/qr-checker'
     | '/scholarship-detector'
+    | '/cyberquest_/$challengeId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -184,6 +196,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   QrCheckerRoute: typeof QrCheckerRoute
   ScholarshipDetectorRoute: typeof ScholarshipDetectorRoute
+  CyberquestChallengeIdRoute: typeof CyberquestChallengeIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -272,6 +285,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ScholarshipDetectorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cyberquest_/$challengeId': {
+      id: '/cyberquest_/$challengeId'
+      path: '/cyberquest/$challengeId'
+      fullPath: '/cyberquest/$challengeId'
+      preLoaderRoute: typeof CyberquestChallengeIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -288,6 +308,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   QrCheckerRoute: QrCheckerRoute,
   ScholarshipDetectorRoute: ScholarshipDetectorRoute,
+  CyberquestChallengeIdRoute: CyberquestChallengeIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
