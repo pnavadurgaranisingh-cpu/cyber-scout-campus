@@ -37,7 +37,7 @@ export function IndicatorList({ indicators }: { indicators: Indicator[] }) {
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{indicator.description}</p>
               {indicator.detected && indicator.evidence.length > 0 ? (
                 <ul className="mt-2.5 space-y-1.5">
-                  {indicator.evidence.map((quote) => (
+                  {[...new Set(indicator.evidence)].map((quote) => (
                     <li key={quote} className="rounded-md bg-background/60 px-2.5 py-1.5 text-xs text-foreground/85 break-words">
                       {quote}
                     </li>

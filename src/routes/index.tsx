@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, BadgeIndianRupee, Fingerprint, GraduationCap, MessageSquareWarning, ShieldCheck } from "lucide-react";
 
 import { ModuleIcon } from "@/components/site/ModuleIcon";
 import { Button } from "@/components/ui/button";
@@ -8,6 +8,29 @@ import { MODULES } from "@/lib/modules";
 const TITLE = "CampusCyber – Smart Cybersecurity Platform for College Students";
 const DESCRIPTION =
   "Detect. Verify. Learn. Stay Protected. Tools that help college students spot fake internships, scholarships, QR codes and notices.";
+
+const REASONS = [
+  {
+    icon: MessageSquareWarning,
+    title: "Scams reach students directly",
+    text: "Fake offers and notices spread through class groups and forwarded messages, where they look like they come from a friend.",
+  },
+  {
+    icon: BadgeIndianRupee,
+    title: "Small fees add up to real losses",
+    text: "A registration or processing fee is the most common trick. Genuine internships and scholarships do not charge you to apply.",
+  },
+  {
+    icon: Fingerprint,
+    title: "Your details are valuable",
+    text: "ID cards, bank details and one-time passwords shared with the wrong person can be misused long after the message is gone.",
+  },
+  {
+    icon: GraduationCap,
+    title: "Good habits last a career",
+    text: "Pausing to check a link or a sender is a skill you will use in every job, not only in college.",
+  },
+];
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -67,6 +90,30 @@ function Index() {
               </span>
             </Link>
           ))}
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-surface">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <h2 className="text-2xl font-bold sm:text-3xl">Why cybersecurity awareness matters</h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
+            Most scams aimed at students do not break into anything. They persuade you to pay, click or share. Knowing
+            the warning signs is the strongest protection you have.
+          </p>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {REASONS.map((reason) => (
+              <div key={reason.title} className="card-lift rounded-2xl border border-border bg-card p-6 shadow-card">
+                <reason.icon className="size-7 text-primary" aria-hidden />
+                <h3 className="mt-4 text-base font-semibold">{reason.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{reason.text}</p>
+              </div>
+            ))}
+          </div>
+          <Button asChild variant="secondary" className="mt-8">
+            <Link to="/cyberquest">
+              Test yourself in CyberQuest <ArrowRight />
+            </Link>
+          </Button>
         </div>
       </section>
     </>

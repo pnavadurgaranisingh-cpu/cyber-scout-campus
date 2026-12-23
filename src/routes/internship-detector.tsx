@@ -112,7 +112,7 @@ function Page() {
             />
           </div>
           <Button type="submit" disabled={busy}>
-            Analyze offer
+            Analyze Offer
           </Button>
         </form>
         <div className="space-y-4" aria-live="polite">
@@ -143,7 +143,7 @@ function Page() {
             <EmptyResult
               icon={<Search aria-hidden />}
               title="No result yet"
-              text="Paste an offer and select Analyze offer."
+              text="Paste an offer and select Analyze Offer."
             />
           )}
         </div>
